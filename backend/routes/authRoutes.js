@@ -1,6 +1,7 @@
 const express = require('express');
 const { OAuth2Client } = require('google-auth-library');
 const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
 const router = express.Router();
 
 // Use environment variables for sensitive data
@@ -14,6 +15,15 @@ if (!JWT_SECRET) {
   process.exit(1);
 }
 
+// Rate limiting for authentication endpoints
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // Limit each IP to 10 requests per windowMs
+  message: { message: 'Troppi tentativi di autenticazione, riprova tra 15 minuti' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // Input validation middleware
 const validateGoogleLoginInput = (req, res, next) => {
   const { token } = req.body;
@@ -24,7 +34,7 @@ const validateGoogleLoginInput = (req, res, next) => {
 };
 
 // Endpoint per il login con Google
-router.post('/google-login', validateGoogleLoginInput, async (req, res) => {
+router.post('/google-login', authLimiter, validateGoogleLoginInput, async (req, res) => {
   const { token } = req.body;
 
   try {
@@ -60,8 +70,17 @@ router.post('/google-login', validateGoogleLoginInput, async (req, res) => {
   }
 });
 
+// Rate limiting for token verification (less strict)
+const verifyLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limit each IP to 100 requests per windowMs
+  message: { message: 'Troppe richieste, riprova tra qualche minuto' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // Endpoint per verificare il token JWT
-router.get('/verify', (req, res) => {
+router.get('/verify', verifyLimiter, (req, res) => {
   const authHeader = req.headers.authorization;
   
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
