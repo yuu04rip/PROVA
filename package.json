@@ -1,21 +1,25 @@
 {
   "name": "banking-site",
   "version": "1.0.0",
+  "description": "A modern banking application with Google OAuth authentication",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "test": "cd frontend && npm test",
+    "build": "cd frontend && npm run build"
   },
-  "keywords": [],
+  "keywords": [
+    "banking",
+    "react",
+    "nodejs",
+    "express",
+    "google-oauth"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
-    "axios": "^1.9.0",
-    "bcryptjs": "^3.0.2",
-    "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
-    "express": "^5.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "react-google-login": "^5.2.2"
+    "concurrently": "^8.2.2"
   }
 }
