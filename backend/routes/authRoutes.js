@@ -5,8 +5,14 @@ const router = express.Router();
 
 // Use environment variables for sensitive data
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
-const JWT_SECRET = process.env.JWT_SECRET || 'default_jwt_secret_change_in_production';
+const JWT_SECRET = process.env.JWT_SECRET;
 const client = new OAuth2Client(GOOGLE_CLIENT_ID);
+
+// Validate required environment variables
+if (!JWT_SECRET) {
+  console.error('FATAL ERROR: JWT_SECRET environment variable is not defined');
+  process.exit(1);
+}
 
 // Input validation middleware
 const validateGoogleLoginInput = (req, res, next) => {

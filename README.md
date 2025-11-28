@@ -66,8 +66,10 @@ A modern banking application built with React and Node.js, featuring Google OAut
    NODE_ENV=development
    FRONTEND_URL=http://localhost:3000
    GOOGLE_CLIENT_ID=your_google_client_id_here
-   JWT_SECRET=your_secure_jwt_secret_here
+   JWT_SECRET=your_secure_jwt_secret_here_minimum_32_characters  # REQUIRED
    ```
+
+   > ⚠️ **Important**: The `JWT_SECRET` environment variable is required. The application will not start without it.
 
    Frontend (`frontend/.env`):
    ```env
